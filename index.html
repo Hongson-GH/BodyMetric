@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body+Metric - Modern Wellness Metric</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Prompt for clean Thai/English typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        mint: {
+                            50: '#f0fdf9',
+                            100: '#ccfbef',
+                            200: '#99f6e0',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            card: '#86efac',
+                            soft: '#bbf7d0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #ffffff 50%, #e5e7eb 100%);
+        }
+        /* Custom subtle animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .animate-result {
+            animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Hide number input arrows for cleaner look */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* Cute mint polka-dot pattern on white background */
+        .cute-white-pattern {
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(#6ee7b7 3.5px, transparent 3.5px),
+                radial-gradient(#a7f3d0 2.5px, transparent 2.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        /* Luxury metallic gold text effect for big 'B' */
+        .luxury-gold-b {
+            background: linear-gradient(135deg, #b45309 0%, #eab308 35%, #fef08a 50%, #ca8a04 75%, #854d0e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 3px rgba(180, 83, 9, 0.25));
+        }
+        /* Gentle floating animation for cute cover icons */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+        /* Gentle swaying & twinkling animations for top header yellow stars */
+        @keyframes starSway {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+            25% { transform: translate(3px, -2px) rotate(8deg) scale(1.08); }
+            50% { transform: translate(-2px, 2px) rotate(-6deg) scale(0.95); }
+            75% { transform: translate(2px, 1px) rotate(5deg) scale(1.05); }
+        }
+        @keyframes starSwayReverse {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+            33% { transform: translate(-3px, -2px) rotate(-10deg) scale(1.1); }
+            66% { transform: translate(3px, 2px) rotate(8deg) scale(0.92); }
+        }
+        .animate-star-1 {
+            animation: starSway 3.6s ease-in-out infinite;
+        }
+        .animate-star-2 {
+            animation: starSwayReverse 4.2s ease-in-out infinite;
+        }
+        .animate-star-3 {
+            animation: starSway 4.8s ease-in-out infinite 0.6s;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-800 antialiased selection:bg-emerald-200">
+
+    <!-- LANDSCAPE CUTE COVER PAGE (Shown first on load) -->
+    <section id="coverScreen" class="w-full max-w-3xl cute-white-pattern rounded-[2.25rem] shadow-[0_24px_60px_rgba(16,185,129,0.18)] border border-slate-200/90 overflow-hidden transition-all duration-300 relative flex flex-col justify-between animate-result">
+        
+        <!-- Top Gray/Silver Header Strip with Pale Yellow Stars (Matches Landscape Sketch) -->
+        <div class="relative bg-gradient-to-r from-slate-200 via-gray-100 to-slate-200 py-4 px-6 sm:px-8 border-b border-slate-300/70 flex items-center justify-between overflow-hidden">
+            <!-- Decorative Pale Yellow Stars -->
+            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                <svg class="absolute top-1.5 left-4 w-4 h-4 text-amber-200 drop-shadow-sm animate-star-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <svg class="absolute bottom-1 left-24 w-3.5 h-3.5 text-yellow-200 drop-shadow-sm rotate-45 animate-star-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <svg class="absolute bottom-1.5 left-1/3 w-5 h-5 text-yellow-200 drop-shadow-sm animate-star-3" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <svg class="absolute top-1 left-1/2 -translate-x-1/2 w-4 h-4 text-amber-200/95 drop-shadow-sm -rotate-12 animate-star-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <svg class="absolute bottom-1 left-1/2 translate-x-6 w-3.5 h-3.5 text-yellow-200 drop-shadow-sm animate-star-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <svg class="absolute top-2 right-1/3 w-5 h-5 text-amber-200/90 drop-shadow-sm rotate-12 animate-star-3" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <svg class="absolute top-1.5 right-24 w-4 h-4 text-yellow-200 drop-shadow-sm animate-star-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <svg class="absolute bottom-1.5 right-8 w-4 h-4 text-yellow-200 drop-shadow-sm -rotate-12 animate-star-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+            </div>
+
+            <!-- Cute Wellness Tag -->
+            <div class="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 border border-emerald-200 text-emerald-700 text-xs font-bold shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>HEALTH & WELLNESS APP</span>
+            </div>
+
+            <span class="relative z-10 text-xs font-semibold text-slate-500 tracking-wider uppercase">
+                Welcome
+            </span>
+        </div>
+
+        <!-- Landscape 2-Column Cover Body on Mint Polka-Dot White Background -->
+        <div class="relative z-10 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 items-center">
+            
+            <!-- Left Column: Luxury Gold Big 'B' + App Title -->
+            <div class="flex flex-col items-center sm:items-start text-center sm:text-left space-y-4">
+                <div class="flex items-center gap-4">
+                    <!-- Centered Luxury Gold Big 'B' Emblem -->
+                    <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-white via-amber-50/80 to-amber-100/70 border-2 border-amber-300/90 shadow-lg flex items-center justify-center animate-float shrink-0">
+                        <span class="luxury-gold-b text-5xl sm:text-6xl font-extrabold leading-none select-none tracking-tighter">B</span>
+                        <!-- Little mint heart badge on corner -->
+                        <span class="absolute -bottom-2 -right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-400 border-2 border-white shadow flex items-center justify-center text-white">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <!-- App Title & Subtitle -->
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-800 leading-tight">
+                            Body<span class="text-emerald-500">+</span>Metric
+                        </h1>
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1 tracking-wide">
+                            Modern Wellness Metric
+                        </p>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-white/80 backdrop-blur-xs px-4 py-3 rounded-2xl border border-emerald-100 shadow-2xs">
+                    เช็กสมดุลร่างกายได้ง่ายๆ ในทุกวัน คำนวณค่าดัชนีมวลกาย (BMI) พร้อมประเมินเกณฑ์และรับคำแนะนำดูแลสุขภาพที่เหมาะกับคุณ
+                </p>
+            </div>
+
+            <!-- Right Column: Cute Mint Card & Start Button -->
+            <div class="flex flex-col justify-between space-y-4">
+                <div class="w-full bg-gradient-to-br from-emerald-200/85 via-emerald-100/90 to-teal-100/85 backdrop-blur-sm rounded-3xl p-5 border border-emerald-300/70 shadow-sm text-center space-y-3">
+                    <!-- Cute Scale & Heart Illustration -->
+                    <div class="mx-auto w-12 h-12 rounded-2xl bg-white/90 border border-emerald-200 flex items-center justify-center shadow-sm text-emerald-500">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-bold text-emerald-950">
+                        เกณฑ์การประเมินผล BMI
+                    </h2>
+                    <!-- Cute Mini Status Pills Preview -->
+                    <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-50/95 border border-sky-200 text-sky-700 text-[10px] font-bold">UNDERWEIGHT</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-white border border-emerald-300 text-emerald-700 text-[10px] font-bold shadow-xs">NORMAL</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-50/95 border border-amber-200 text-amber-800 text-[10px] font-bold">OBESITY</span>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <button 
+                    id="startAppBtn" 
+                    type="button"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 active:scale-[0.98] text-white font-extrabold text-lg tracking-wide shadow-lg shadow-emerald-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>เริ่มคำนวณ BMI</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Cover Footer -->
+        <div class="relative z-10 bg-slate-50/90 px-6 py-2.5 border-t border-slate-200/70 text-center text-[11px] text-slate-400">
+            Body+Metric • Smart BMI & Wellness Tracker
+        </div>
+    </section>
+
+    <!-- Main App Container: Adapts between Portrait (1 col) and Landscape/Desktop (2 cols) -->
+    <main id="appScreen" class="hidden w-full max-w-md landscape:max-w-3xl md:max-w-3xl cute-white-pattern rounded-[2rem] shadow-[0_20px_50px_rgba(16,185,129,0.12)] border border-slate-200/80 overflow-hidden transition-all duration-300 relative">
+
+        <!-- Top Header Banner (Matches sketch top gray/silver header) -->
+        <header class="relative z-10 bg-gradient-to-r from-slate-200 via-gray-100 to-slate-200 px-6 py-4 sm:px-8 border-b border-slate-300/70 flex items-center justify-between overflow-hidden">
+            <!-- Decorative Pale Yellow Stars on Gray Header -->
+            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                <!-- Top-left tiny star -->
+                <svg class="absolute top-1.5 left-3 w-4 h-4 text-amber-200 drop-shadow-sm opacity-90 animate-star-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <!-- Bottom-left sparkle -->
+                <svg class="absolute bottom-1 left-20 w-3.5 h-3.5 text-yellow-200 drop-shadow-sm animate-star-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <!-- Bottom-center-left 4-point sparkle star -->
+                <svg class="absolute bottom-1.5 left-1/3 w-5 h-5 text-yellow-200 drop-shadow-sm opacity-95 animate-star-3" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <!-- Top-center star -->
+                <svg class="absolute top-1.5 left-1/2 -translate-x-1/2 w-4 h-4 text-amber-200/95 drop-shadow-sm -rotate-6 animate-star-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <!-- Bottom-center tiny star -->
+                <svg class="absolute bottom-1 left-1/2 translate-x-8 w-3.5 h-3.5 text-yellow-200 drop-shadow-sm rotate-12 animate-star-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <!-- Top-center-right star -->
+                <svg class="absolute top-2 right-1/3 w-6 h-6 text-amber-200/90 drop-shadow-sm rotate-12 animate-star-3" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <!-- Top-right-mid sparkle -->
+                <svg class="absolute top-1.5 right-28 w-4 h-4 text-yellow-200 drop-shadow-sm animate-star-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <!-- Bottom-right sparkle star -->
+                <svg class="absolute bottom-1 right-16 w-4 h-4 text-yellow-200 drop-shadow-sm animate-star-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <!-- Far-right medium star -->
+                <svg class="absolute top-2.5 right-3 w-5 h-5 text-amber-200/85 drop-shadow-sm -rotate-12 animate-star-3" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10 flex items-center gap-3.5">
+                <!-- Luxury Gold Big 'B' Emblem -->
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-white via-amber-50/70 to-amber-100/60 border border-amber-300/80 shadow-md flex items-center justify-center shrink-0">
+                    <span class="luxury-gold-b text-4xl sm:text-5xl font-extrabold leading-none select-none tracking-tighter">B</span>
+                </div>
+                <!-- App Name & Subtitle -->
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-800 leading-tight">
+                        Body<span class="text-emerald-600">+</span>Metric
+                    </h1>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 tracking-wide">
+                        Modern Wellness Metric
+                    </p>
+                </div>
+            </div>
+            <!-- Right Header Controls: Back to Cover + Status Pill -->
+            <div class="relative z-10 flex items-center gap-2">
+                <button 
+                    id="backToCoverBtn" 
+                    type="button" 
+                    title="กลับไปหน้าปก"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white border border-slate-300/80 text-slate-600 hover:text-emerald-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>หน้าปก</span>
+                </button>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-emerald-200 text-emerald-700 text-xs font-semibold shadow-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    BMI Calculator
+                </span>
+            </div>
+        </header>
+
+        <!-- Error / Alert Message Box (Replaces alert() cleanly) -->
+        <div id="errorBox" class="relative z-10 hidden mx-6 mt-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-3 animate-result" role="alert">
+            <svg class="w-5 h-5 text-rose-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="errorText" class="font-medium">กรุณากรอกน้ำหนักและส่วนสูงให้ถูกต้อง</span>
+        </div>
+
+        <!-- Content Grid: 1 column in Portrait, 2 columns in Landscape/Tablet/Desktop -->
+        <div class="relative z-10 p-6 sm:p-8 grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
+            
+            <!-- Left Column: Inputs & Next Button (Matches sketch left side) -->
+            <div class="flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <!-- Weight Input Box (Mint Green Pill Style from Sketch) -->
+                    <div class="group relative bg-emerald-300/75 hover:bg-emerald-300/90 focus-within:bg-emerald-300 focus-within:ring-4 focus-within:ring-emerald-400/30 rounded-2xl p-4 transition-all duration-200 border border-emerald-400/50 shadow-sm">
+                        <label for="weightInput" class="flex items-center justify-between text-sm font-semibold text-emerald-950 mb-1 cursor-pointer">
+                            <span>น้ำหนัก (kg)</span>
+                            <!-- Chevron icon inspired by sketch -->
+                            <svg class="w-4 h-4 text-emerald-800 transition-transform group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </label>
+                        <div class="flex items-baseline gap-2">
+                            <input 
+                                type="number" 
+                                id="weightInput" 
+                                step="0.1" 
+                                min="1" 
+                                max="500"
+                                placeholder="เช่น 65.0" 
+                                class="w-full bg-white/80 focus:bg-white text-slate-900 placeholder-slate-400 text-xl font-bold px-3.5 py-2 rounded-xl outline-none transition-colors"
+                            >
+                            <span class="text-sm font-bold text-emerald-900 pr-1">kg</span>
+                        </div>
+                    </div>
+
+                    <!-- Height Input Box (Mint Green Pill Style from Sketch) -->
+                    <div class="group relative bg-emerald-300/75 hover:bg-emerald-300/90 focus-within:bg-emerald-300 focus-within:ring-4 focus-within:ring-emerald-400/30 rounded-2xl p-4 transition-all duration-200 border border-emerald-400/50 shadow-sm">
+                        <label for="heightInput" class="flex items-center justify-between text-sm font-semibold text-emerald-950 mb-1 cursor-pointer">
+                            <span>ส่วนสูง (cm)</span>
+                            <!-- Chevron icon inspired by sketch -->
+                            <svg class="w-4 h-4 text-emerald-800 transition-transform group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </label>
+                        <div class="flex items-baseline gap-2">
+                            <input 
+                                type="number" 
+                                id="heightInput" 
+                                step="0.1" 
+                                min="30" 
+                                max="300"
+                                placeholder="เช่น 170" 
+                                class="w-full bg-white/80 focus:bg-white text-slate-900 placeholder-slate-400 text-xl font-bold px-3.5 py-2 rounded-xl outline-none transition-colors"
+                            >
+                            <span class="text-sm font-bold text-emerald-900 pr-1">cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button: "Next" (Matches sketch button) -->
+                <div class="pt-1 flex items-center gap-2">
+                    <button 
+                        id="nextBtn" 
+                        type="button"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 active:scale-[0.98] text-white font-extrabold text-xl tracking-wide shadow-lg shadow-emerald-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span>Next</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                    <button 
+                        id="resetBtn" 
+                        type="button"
+                        title="ล้างข้อมูล"
+                        class="p-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-600 transition-all duration-200 border border-slate-200 cursor-pointer"
+                    >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right / Bottom Column: BMI Result Display Card (Large Mint Box from Sketch) -->
+            <div id="resultCard" class="bg-gradient-to-b from-emerald-300/80 to-emerald-200/90 rounded-[1.75rem] p-6 border border-emerald-400/50 shadow-inner flex flex-col items-center justify-center text-center min-h-[250px] relative overflow-hidden transition-all duration-300">
+                
+                <!-- Subtle decorative circles -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/25 rounded-full pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-emerald-400/20 rounded-full pointer-events-none"></div>
+
+                <!-- Initial Placeholder State -->
+                <div id="placeholderState" class="space-y-2 z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/75 text-emerald-900 text-xs font-bold tracking-widest uppercase shadow-sm">
+                        BMI
+                    </span>
+                    <div class="text-5xl sm:text-6xl font-extrabold text-emerald-950/30 tracking-tight py-1">
+                        --.--
+                    </div>
+                    <p class="text-sm font-medium text-emerald-900/80 max-w-[220px] mx-auto">
+                        กรอกน้ำหนักและส่วนสูง แล้วกดปุ่ม <strong class="font-bold">Next</strong> เพื่อดูผลลัพธ์
+                    </p>
+                </div>
+
+                <!-- Calculated Result State (Hidden until valid calculation) -->
+                <div id="resultState" class="hidden w-full space-y-2.5 z-10 animate-result">
+                    <div class="text-sm font-bold tracking-widest text-emerald-950/80 uppercase">
+                        BMI
+                    </div>
+                    
+                    <!-- Main BMI Number (2 decimal places) -->
+                    <div id="bmiValue" class="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-none">
+                        22.50
+                    </div>
+
+                    <!-- Status Badge: UNDERWEIGHT / NORMAL / OBESITY -->
+                    <div class="pt-1">
+                        <span id="statusBadge" class="inline-block px-4 py-1.5 rounded-full text-base sm:text-lg font-extrabold tracking-wider uppercase bg-white text-emerald-700 shadow-sm">
+                            NORMAL
+                        </span>
+                    </div>
+
+                    <!-- Personalized Advice Box (Thai & English from worksheet) -->
+                    <div class="mt-3 bg-white/85 backdrop-blur-sm rounded-2xl p-3.5 border border-white text-left shadow-sm">
+                        <p id="adviceTitle" class="text-sm font-bold text-slate-800">
+                            น้ำหนักคุณตามเกณฑ์
+                        </p>
+                        <p id="adviceDetail" class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                            รักษาสมดุลการรับประทานอาหารและการออกกำลังกายอย่างสม่ำเสมอ เพื่อสุขภาพที่ดีต่อไป
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Subtle Footer Note -->
+        <footer class="relative z-10 bg-slate-50/90 px-6 py-3 border-t border-slate-200/70 text-center text-[11px] text-slate-400">
+            BMI ใช้เป็นตัวชี้วัดเบื้องต้น ไม่ใช่การวินิจฉัยสุขภาพทางการแพทย์
+        </footer>
+    </main>
+
+    <script>
+        // Cover & Main Screen Toggle Elements
+        const coverScreen = document.getElementById('coverScreen');
+        const appScreen = document.getElementById('appScreen');
+        const startAppBtn = document.getElementById('startAppBtn');
+        const backToCoverBtn = document.getElementById('backToCoverBtn');
+
+        // Open main calculator from cute cover page
+        startAppBtn.addEventListener('click', () => {
+            coverScreen.classList.add('hidden');
+            appScreen.classList.remove('hidden');
+            appScreen.classList.remove('animate-result');
+            void appScreen.offsetWidth;
+            appScreen.classList.add('animate-result');
+        });
+
+        // Return to cute cover page
+        backToCoverBtn.addEventListener('click', () => {
+            appScreen.classList.add('hidden');
+            coverScreen.classList.remove('hidden');
+            coverScreen.classList.remove('animate-result');
+            void coverScreen.offsetWidth;
+            coverScreen.classList.add('animate-result');
+        });
+
+        // DOM Elements
+        const weightInput = document.getElementById('weightInput');
+        const heightInput = document.getElementById('heightInput');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        const errorBox = document.getElementById('errorBox');
+        const errorText = document.getElementById('errorText');
+        
+        const placeholderState = document.getElementById('placeholderState');
+        const resultState = document.getElementById('resultState');
+        const resultCard = document.getElementById('resultCard');
+        const bmiValueEl = document.getElementById('bmiValue');
+        const statusBadgeEl = document.getElementById('statusBadge');
+        const adviceTitleEl = document.getElementById('adviceTitle');
+        const adviceDetailEl = document.getElementById('adviceDetail');
+
+        // Helper: Show error message cleanly without alert()
+        function showError(message) {
+            errorText.textContent = message;
+            errorBox.classList.remove('hidden');
+            // Re-trigger subtle animation
+            errorBox.classList.remove('animate-result');
+            void errorBox.offsetWidth;
+            errorBox.classList.add('animate-result');
+        }
+
+        // Helper: Hide error message
+        function hideError() {
+            errorBox.classList.add('hidden');
+        }
+
+        // Main BMI Calculation & Classification Logic
+        function calculateBMI() {
+            hideError();
+
+            const rawWeight = weightInput.value.trim();
+            const rawHeight = heightInput.value.trim();
+
+            // 1. Validate empty inputs
+            if (rawWeight === '' || rawHeight === '') {
+                showError('กรุณากรอกข้อมูลน้ำหนัก (kg) และส่วนสูง (cm) ให้ครบถ้วน');
+                return;
+            }
+
+            const weight = parseFloat(rawWeight);
+            const heightCm = parseFloat(rawHeight);
+
+            // 2. Validate realistic positive numbers
+            if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {
+                showError('กรุณากรอกค่าตัวเลขที่มากกว่า 0 เท่านั้น');
+                return;
+            }
+
+            if (weight > 500 || heightCm < 30 || heightCm > 300) {
+                showError('ค่าที่กรอกอยู่นอกช่วงที่เป็นไปได้ กรุณาตรวจสอบอีกครั้ง');
+                return;
+            }
+
+            // 3. Calculate BMI = weight(kg) / [height(cm)/100]^2
+            const heightM = heightCm / 100;
+            const bmi = weight / (heightM * heightM);
+            const formattedBMI = bmi.toFixed(2);
+
+            // 4. Determine category, badge text, colors, and advice
+            let statusText = '';
+            let badgeClasses = '';
+            let cardGradient = '';
+            let adviceTitle = '';
+            let adviceDetail = '';
+
+            if (bmi < 18.5) {
+                // Underweight (< 18.5)
+                statusText = 'UNDERWEIGHT';
+                badgeClasses = 'bg-sky-50 text-sky-700 border border-sky-200';
+                cardGradient = 'from-teal-200/90 to-sky-200/90 border-sky-300';
+                adviceTitle = 'น้ำหนักต่ำกว่าเกณฑ์ — ควรดูแลเพิ่มน้ำหนัก';
+                adviceDetail = 'รับประทานอาหารที่มีประโยชน์และให้พลังงานเพียงพอ เสริมโปรตีนและออกกำลังกายสร้างกล้ามเนื้อ';
+            } else if (bmi >= 18.5 && bmi < 25.0) {
+                // Normal (18.5 - 24.9)
+                statusText = 'NORMAL';
+                badgeClasses = 'bg-white text-emerald-700 border border-emerald-200';
+                cardGradient = 'from-emerald-300/85 to-emerald-200/95 border-emerald-400/60';
+                adviceTitle = 'น้ำหนักคุณตามเกณฑ์ (สมส่วน)';
+                adviceDetail = 'ยอดเยี่ยม! รักษาสมดุลการรับประทานอาหารและการออกกำลังกายอย่างสม่ำเสมอเพื่อสุขภาพที่ดี';
+            } else {
+                // Obesity / Overweight (>= 25.0)
+                statusText = 'OBESITY';
+                badgeClasses = 'bg-amber-50 text-amber-800 border border-amber-300';
+                cardGradient = 'from-emerald-300/70 to-amber-200/85 border-amber-300';
+                adviceTitle = 'น้ำหนักเกินเกณฑ์ — ควรลดน้ำหนัก';
+                adviceDetail = 'ควบคุมปริมาณอาหาร ลดของหวาน/ของมัน และออกกำลังกายแบบคาร์ดิโออย่างสม่ำเสมอ';
+            }
+
+            // 5. Update UI smoothly
+            bmiValueEl.textContent = formattedBMI;
+            statusBadgeEl.textContent = statusText;
+            statusBadgeEl.className = `inline-block px-4 py-1.5 rounded-full text-base sm:text-lg font-extrabold tracking-wider uppercase shadow-sm transition-colors ${badgeClasses}`;
+            
+            // Update card background tint subtly while preserving mint theme
+            resultCard.className = `bg-gradient-to-b ${cardGradient} rounded-[1.75rem] p-6 border shadow-inner flex flex-col items-center justify-center text-center min-h-[250px] relative overflow-hidden transition-all duration-300`;
+
+            adviceTitleEl.textContent = adviceTitle;
+            adviceDetailEl.textContent = adviceDetail;
+
+            // Toggle visibility & re-trigger animation
+            placeholderState.classList.add('hidden');
+            resultState.classList.remove('hidden');
+            resultState.classList.remove('animate-result');
+            void resultState.offsetWidth;
+            resultState.classList.add('animate-result');
+        }
+
+        // Reset function
+        function resetCalculator() {
+            weightInput.value = '';
+            heightInput.value = '';
+            hideError();
+            resultState.classList.add('hidden');
+            placeholderState.classList.remove('hidden');
+            resultCard.className = 'bg-gradient-to-b from-emerald-300/80 to-emerald-200/90 rounded-[1.75rem] p-6 border border-emerald-400/50 shadow-inner flex flex-col items-center justify-center text-center min-h-[250px] relative overflow-hidden transition-all duration-300';
+            weightInput.focus();
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', calculateBMI);
+        resetBtn.addEventListener('click', resetCalculator);
+
+        // Allow pressing Enter key inside inputs to calculate
+        [weightInput, heightInput].forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    calculateBMI();
+                }
+            });
+            // Hide error automatically when user starts typing again
+            input.addEventListener('input', () => {
+                if (!errorBox.classList.contains('hidden')) {
+                    hideError();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
